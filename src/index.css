@@ -1,0 +1,756 @@
+/* ==========================================================================
+   1. Design tokens: change colours and fonts here, everywhere updates.
+   ========================================================================== */
+:root {
+  --ink: #26372d;
+  --muted: #748078;
+  --paper: #f7f6f0;
+  --card: #fffefa;
+  --line: #e6e7de;
+  --green: #55745e;
+  --green-dark: #34543c;
+  --pale: #e9eee5;
+  --pale-2: #edf2eb;
+  --red: #a64c3c;
+  --amber: #8a6928;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: Georgia, serif;
+  --radius: 12px;
+  --shadow: 0 20px 70px #0004;
+}
+
+/* ==========================================================================
+   2. Base elements
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 var(--font-body);
+}
+
+/* Stop the page scrolling behind an open modal. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+}
+
+input[type='checkbox'] {
+  width: auto;
+}
+
+textarea {
+  resize: vertical;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. Reusable pieces
+   ========================================================================== */
+.button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 14px;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button--secondary {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.button--danger {
+  background: #f8e9e5;
+  color: #8d392d;
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.eyebrow,
+.category-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.muted,
+.help {
+  color: var(--muted);
+}
+.help {
+  font-size: 12px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--pale-2);
+  color: #526b58;
+}
+.badge--warning {
+  align-self: flex-start;
+  background: #f7e9e5;
+  color: var(--red);
+}
+
+.note {
+  padding: 11px 13px;
+  border: 1px solid #f0dfbd;
+  border-radius: 10px;
+  background: #fff2dc;
+  color: #765b27;
+  font-size: 13px;
+}
+
+.panel {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.empty-state {
+  padding: 45px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+.count-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 2px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preserve-lines {
+  white-space: pre-wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.field--full {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================================================
+   4. Layout: sidebar + content
+   ========================================================================== */
+.app-shell {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  padding: 22px 14px;
+  background: #edf1e9;
+  border-right: 1px solid #dce5da;
+}
+.sidebar__brand {
+  padding: 5px 10px 12px;
+  font: 500 20px var(--font-heading);
+}
+.sidebar__label {
+  padding: 15px 10px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #849087;
+}
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #526458;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar__link:hover,
+.sidebar__link.is-active {
+  background: #dce7d9;
+  color: var(--green-dark);
+}
+.sidebar__icon {
+  width: 20px;
+  text-align: center;
+}
+
+.content {
+  min-width: 0;
+  padding: 24px 28px 60px;
+}
+
+.page-header {
+  margin-bottom: 18px;
+}
+.page-header h1 {
+  margin: 6px 0;
+  font-size: clamp(28px, 4vw, 40px);
+}
+.page-header__description {
+  max-width: 700px;
+  margin: 0 0 12px;
+  color: #627166;
+}
+
+/* ==========================================================================
+   5. Dashboard
+   ========================================================================== */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.tile:hover {
+  box-shadow: 0 8px 25px #26372d14;
+}
+.tile strong {
+  font: 24px var(--font-heading);
+}
+
+/* ==========================================================================
+   6. Recipe library
+   ========================================================================== */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.filters__search {
+  grid-column: span 2;
+}
+.filters__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 17px;
+}
+
+.recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.recipe-card:hover,
+.recipe-card:focus-within {
+  box-shadow: 0 8px 25px #26372d14;
+  transform: translateY(-2px);
+}
+.recipe-card__cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+}
+.recipe-card__emoji {
+  font-size: 48px;
+}
+.recipe-card__actions {
+  position: absolute;
+  z-index: 1; /* keep the buttons above the card-wide click area */
+  inset: 9px 9px auto;
+  display: flex;
+  justify-content: space-between;
+}
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #fffefaed;
+  color: #8d4d48;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #0002;
+}
+.recipe-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 14px;
+}
+.recipe-card__title {
+  margin: 0;
+  font-size: 19px;
+}
+/* The title button covers the whole card (via ::after), so the card is
+   clickable but the icon buttons above it still work. */
+.recipe-card__open {
+  all: unset;
+  cursor: pointer;
+}
+.recipe-card__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+/* all: unset removes the focus ring, so show it on the whole card instead. */
+.recipe-card:has(.recipe-card__open:focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.recipe-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: auto;
+  padding-top: 7px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   7. Modal and recipe details
+   ========================================================================== */
+.modal {
+  width: min(820px, calc(100% - 24px));
+  max-height: calc(100vh - 36px);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.modal--small {
+  width: min(460px, calc(100% - 24px));
+}
+.modal::backdrop {
+  background: #17231dcc;
+}
+.modal__close {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffffc9;
+  font-size: 20px;
+  cursor: pointer;
+}
+.modal__header {
+  padding: 22px 24px;
+  background: var(--pale);
+}
+.modal__header h2 {
+  margin: 7px 40px 8px 0;
+  font-size: 30px;
+}
+.modal__header p {
+  margin: 0;
+  font-size: 13px;
+}
+.modal__body {
+  padding: 20px 24px 26px;
+}
+
+.recipe-section {
+  margin: 0 0 22px;
+}
+.recipe-section h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.ingredient-list {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.65;
+}
+.ingredient-list__heading {
+  list-style: none;
+  margin: 13px 0 4px -20px;
+  padding: 8px 12px;
+  border-left: 4px solid #849477;
+  border-radius: 7px;
+  background: #edf1e8;
+  color: #40533f;
+  font-weight: 750;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ingredient-list__heading:first-child {
+  margin-top: 0;
+}
+.instruction-list {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 1.75;
+}
+.instruction-list li + li {
+  margin-top: 10px;
+}
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 9px;
+}
+.nutrition-grid__item {
+  padding: 10px;
+  border-radius: 10px;
+  background: #f0f3ed;
+}
+.nutrition-grid__item strong {
+  display: block;
+  font-size: 17px;
+}
+.nutrition-grid__item span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.recipe-link {
+  display: inline-block;
+  margin: 4px 0 20px;
+  color: #4d7657;
+  font-weight: 700;
+}
+
+.edit-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.edit-form details summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.checkbox-group {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.add-to-plan {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.7fr auto;
+  align-items: end;
+  gap: 10px;
+}
+.add-to-plan__status {
+  grid-column: 1 / -1;
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   8. Weekly planner
+   ========================================================================== */
+.week-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.week-picker input {
+  width: auto;
+}
+
+/* Seven days side by side; scrolls sideways on narrow screens. */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(190px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+.day {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+}
+.day--today {
+  outline: 2px solid #78927d;
+}
+.day__heading {
+  margin: 0 0 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+  font: 800 12px var(--font-body);
+}
+.slot {
+  margin-bottom: 12px;
+}
+.slot__name {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slot__empty {
+  font-size: 11px;
+  color: #b1b8b1;
+}
+.planned-meal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 7px;
+  border: 1px solid #e1e9df;
+  border-radius: 10px;
+  background: var(--pale-2);
+}
+.planned-meal__thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #dfe6dc;
+  font-size: 20px;
+}
+.planned-meal__name {
+  all: unset;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.planned-meal__name:focus-visible {
+  outline: 2px solid var(--green);
+}
+.planned-meal__name strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.planned-meal__name small {
+  font-size: 11px;
+  color: #68776c;
+}
+.planned-meal__remove {
+  flex: none;
+  align-self: flex-start;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #d9e3d6;
+  border-radius: 6px;
+  background: white;
+  color: var(--green);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   9. Shopping list
+   ========================================================================== */
+.shopping-list {
+  columns: 2 280px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shopping-list li {
+  break-inside: avoid;
+  padding: 5px 0;
+}
+.shopping-list label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.shopping-list .is-checked {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* ==========================================================================
+   10. Responsive
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .filters__search {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Collapse the sidebar to icons only. */
+@media (max-width: 850px) {
+  .app-shell {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 14px 7px;
+  }
+  .sidebar__brand,
+  .sidebar__label,
+  .sidebar__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sidebar__link {
+    justify-content: center;
+    padding: 11px 4px;
+  }
+  .content {
+    padding: 18px;
+  }
+  .tile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters,
+  .edit-form__grid,
+  .add-to-plan {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   11. Print: hide navigation, and print only the modal when one is open.
+   ========================================================================== */
+@media print {
+  body {
+    background: white;
+  }
+  .sidebar,
+  .week-picker,
+  .button,
+  .icon-button,
+  .planned-meal__remove,
+  .modal__close,
+  .add-to-plan {
+    display: none !important;
+  }
+  .app-shell {
+    display: block;
+  }
+  body:has(dialog[open]) .content {
+    display: none;
+  }
+  .modal {
+    position: static;
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
+  }
+  .week {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
